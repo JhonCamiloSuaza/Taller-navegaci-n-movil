@@ -14,8 +14,8 @@ import Colors from '../constants/colors';
 // BotonAccion y CabeceraPantalla son componentes REUTILIZABLES (src/components/).
 // Usarlos aquí demuestra que la arquitectura por capas funciona:
 // una pantalla CONSUME componentes; no redefine estilos desde cero.
-import CabeceraPantalla from '../components/CabeceraPantalla';
 import BotonAccion from '../components/BotonAccion';
+import CabeceraPantalla from '../components/CabeceraPantalla';
 
 export default function PantallaBotones() {
 

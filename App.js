@@ -10,7 +10,6 @@
 // Si se mueve a otra línea, el gesto de deslizar deja de funcionar en el celular.
 import 'react-native-gesture-handler';
 
-import React from 'react';
 import { SafeAreaProvider } from 'react-native-safe-area-context';
 // SafeAreaProvider: detecta los bordes seguros del celular (notch, barra de navegación).
 // Garantiza que el contenido no quede tapado por el hardware del dispositivo.
@@ -20,8 +19,8 @@ import { MaterialIcons } from '@expo/vector-icons';
 // y el ícono ☰ del menú hamburguesa.
 
 import { createBottomTabNavigator } from '@react-navigation/bottom-tabs';
-import { createDrawerNavigator }    from '@react-navigation/drawer';
-import { NavigationContainer, DrawerActions } from '@react-navigation/native';
+import { createDrawerNavigator } from '@react-navigation/drawer';
+import { DrawerActions, NavigationContainer } from '@react-navigation/native';
 import { createNativeStackNavigator } from '@react-navigation/native-stack';
 // NavigationContainer: contenedor raíz OBLIGATORIO. Sin él, ningún navegador funciona.
 // DrawerActions: objeto de acciones para controlar el Drawer desde código (ej: abrirlo/cerrarlo).
@@ -33,21 +32,21 @@ import { StatusBar } from 'expo-status-bar';
 import Colors from './src/constants/colors';
 
 // ── IMPORTACIÓN DE TODAS LAS PANTALLAS ────────────────────────────────────────
-import PantallaBotones      from './src/screens/PantallaBotones';
-import PantallaModal        from './src/screens/PantallaModal';
-import PantallaDropdown     from './src/screens/PantallaDropdown';
-import PantallaCalculadora  from './src/screens/PantallaCalculadora';
-import PantallaScrollCarga  from './src/screens/PantallaScrollCarga';
-import PantallaInicio       from './src/screens/PantallaInicio';
-import PantallaDetalle      from './src/screens/PantallaDetalle';
-import PantallaPerfil       from './src/screens/PantallaPerfil';
+import PantallaBotones from './src/screens/PantallaBotones';
+import PantallaCalculadora from './src/screens/PantallaCalculadora';
 import PantallaConfiguracion from './src/screens/PantallaConfiguracion';
+import PantallaDetalle from './src/screens/PantallaDetalle';
+import PantallaDropdown from './src/screens/PantallaDropdown';
+import PantallaInicio from './src/screens/PantallaInicio';
+import PantallaModal from './src/screens/PantallaModal';
+import PantallaPerfil from './src/screens/PantallaPerfil';
+import PantallaScrollCarga from './src/screens/PantallaScrollCarga';
 
 // Creamos las instancias de cada tipo de navegador.
 // Cada una nos da acceso a su par de componentes <X.Navigator> y <X.Screen>.
-const Drawer     = createDrawerNavigator();
+const Drawer = createDrawerNavigator();
 const BottomTabs = createBottomTabNavigator();
-const Stack      = createNativeStackNavigator();
+const Stack = createNativeStackNavigator();
 
 // Estilo del header compartido por TODAS las pantallas del Stack.
 // Al definirlo una sola vez aquí y pasarlo a screenOptions, no hay que repetirlo
@@ -89,12 +88,12 @@ function HomeStack() {
       />
 
       {/* Estas pantallas se "apilan" encima de HomeMain al presionar una tarjeta en PantallaInicio */}
-      <Stack.Screen name="Botones"       component={PantallaBotones}     options={{ title: 'Parte 1 - Botones' }} />
-      <Stack.Screen name="Modal"         component={PantallaModal}       options={{ title: 'Parte 2 - Modal' }} />
-      <Stack.Screen name="Dropdown"      component={PantallaDropdown}    options={{ title: 'Parte 3 - Dropdown' }} />
-      <Stack.Screen name="Calculadora"   component={PantallaCalculadora} options={{ title: 'Parte 4 - Calculadora' }} />
+      <Stack.Screen name="Botones" component={PantallaBotones} options={{ title: 'Parte 1 - Botones' }} />
+      <Stack.Screen name="Modal" component={PantallaModal} options={{ title: 'Parte 2 - Modal' }} />
+      <Stack.Screen name="Dropdown" component={PantallaDropdown} options={{ title: 'Parte 3 - Dropdown' }} />
+      <Stack.Screen name="Calculadora" component={PantallaCalculadora} options={{ title: 'Parte 4 - Calculadora' }} />
       <Stack.Screen name="ScrollLoading" component={PantallaScrollCarga} options={{ title: 'Parte 5 - Scroll Loading' }} />
-      <Stack.Screen name="Detail"        component={PantallaDetalle}     options={{ title: 'Detalle' }} />
+      <Stack.Screen name="Detail" component={PantallaDetalle} options={{ title: 'Detalle' }} />
 
     </Stack.Navigator>
   );
@@ -131,8 +130,8 @@ function TabsNavigator() {
         // Asigna el ícono correcto según el nombre de la pestaña
         tabBarIcon: ({ color }) => {
           const icons = {
-            Home:          'home',
-            Perfil:        'person',
+            Home: 'home',
+            Perfil: 'person',
             Configuración: 'settings',
           };
           return <MaterialIcons name={icons[route.name] || 'circle'} size={24} color={color} />;
@@ -140,9 +139,9 @@ function TabsNavigator() {
       })}
     >
       {/* Pestaña Inicio: muestra el Stack completo con todas las secciones del taller */}
-      <BottomTabs.Screen name="Home"          component={HomeStack}            options={{ title: 'Inicio' }} />
+      <BottomTabs.Screen name="Home" component={HomeStack} options={{ title: 'Inicio' }} />
       {/* Pestaña Perfil: pantalla independiente, NO forma parte del Stack */}
-      <BottomTabs.Screen name="Perfil"        component={PantallaPerfil}       options={{ title: 'Perfil' }} />
+      <BottomTabs.Screen name="Perfil" component={PantallaPerfil} options={{ title: 'Perfil' }} />
       {/* Pestaña Configuración: pantalla independiente, NO forma parte del Stack */}
       <BottomTabs.Screen name="Configuración" component={PantallaConfiguracion} options={{ title: 'Config' }} />
     </BottomTabs.Navigator>
@@ -178,12 +177,12 @@ export default function App() {
           />
 
           {/* Estas pantallas son accesibles directamente desde el menú lateral (sin pasar por el Stack) */}
-          <Drawer.Screen name="DrawerBotones"     component={PantallaBotones}     options={{ title: 'Botones',        drawerLabel: 'Botones' }} />
-          <Drawer.Screen name="DrawerModal"       component={PantallaModal}       options={{ title: 'Modal',          drawerLabel: 'Modal / Dialog' }} />
-          <Drawer.Screen name="DrawerDropdown"    component={PantallaDropdown}    options={{ title: 'Dropdown',       drawerLabel: 'Dropdown' }} />
-          <Drawer.Screen name="DrawerCalculadora" component={PantallaCalculadora} options={{ title: 'Calculadora',    drawerLabel: 'Calculadora' }} />
-          <Drawer.Screen name="DrawerScroll"      component={PantallaScrollCarga} options={{ title: 'Scroll Loading', drawerLabel: 'Scroll Loading' }} />
-          <Drawer.Screen name="DrawerDetalle"     component={PantallaDetalle}     options={{ title: 'Detalle',        drawerLabel: 'Pantalla Detalle' }} />
+          <Drawer.Screen name="DrawerBotones" component={PantallaBotones} options={{ title: 'Botones', drawerLabel: 'Botones' }} />
+          <Drawer.Screen name="DrawerModal" component={PantallaModal} options={{ title: 'Modal', drawerLabel: 'Modal / Dialog' }} />
+          <Drawer.Screen name="DrawerDropdown" component={PantallaDropdown} options={{ title: 'Dropdown', drawerLabel: 'Dropdown' }} />
+          <Drawer.Screen name="DrawerCalculadora" component={PantallaCalculadora} options={{ title: 'Calculadora', drawerLabel: 'Calculadora' }} />
+          <Drawer.Screen name="DrawerScroll" component={PantallaScrollCarga} options={{ title: 'Scroll Loading', drawerLabel: 'Scroll Loading' }} />
+          <Drawer.Screen name="DrawerDetalle" component={PantallaDetalle} options={{ title: 'Detalle', drawerLabel: 'Pantalla Detalle' }} />
 
         </Drawer.Navigator>
 
