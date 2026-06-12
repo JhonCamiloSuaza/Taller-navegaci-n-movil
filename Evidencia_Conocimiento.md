@@ -634,3 +634,7 @@ Archivo de configuración de Expo. Define las propiedades de la aplicación:
 
 Contiene la licencia legal del proyecto. La plantilla de Expo incluye la licencia MIT por defecto, que básicamente dice que cualquiera puede usar, copiar y modificar el código libremente. Para un proyecto académico no tiene mayor relevancia práctica.
 
+### ¿Cuál es la diferencia entre JS y JSX?
+
+JS = JavaScript normal. Solo lógica: funciones, variables, arreglos, cálculos. Ejemplo: Array.from(...), parseFloat(...), if/else.
+JSX = JavaScript + interfaces visuales. Mezcla código JS con etiquetas que parecen HTML pero son componentes de React Native. Ejemplo: <View>, <Text>, <Pressable>. 
